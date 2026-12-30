@@ -1,0 +1,221 @@
+<Window x:Class="SparkDesk.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:SparkDesk.Views"
+        Title="火花助手"
+        Icon="pack://application:,,,/Assets/app-icon.ico"
+        Width="1440" Height="920" MinWidth="1120" MinHeight="760"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="CanResize" UseLayoutRounding="True" SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Ideal"
+        FontFamily="{StaticResource Font.UI}" FontSize="14"
+        Foreground="{DynamicResource Brush.Ink}">
+    <Grid>
+        <!-- Frosted soft shadow sits on its own layer to keep text crisp. -->
+        <Border x:Name="ShadowBackdrop" Margin="14" CornerRadius="26"
+                Background="{DynamicResource Brush.WindowBg}"
+                Effect="{DynamicResource Shadow.Window}" IsHitTestVisible="False"/>
+
+        <Grid x:Name="WindowContent" Margin="14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="286"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ═══════════════ Sidebar ═══════════════ -->
+            <Border x:Name="SidebarSurface" Grid.Column="0" CornerRadius="26,0,0,26"
+                    Background="{DynamicResource Brush.Sidebar}"
+                    BorderBrush="{DynamicResource Brush.Line}" BorderThickness="0,0,1,0">
+                <Grid Margin="20,28,20,20">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Character brand mark -->
+                    <Grid Grid.Row="0" Margin="6,0,0,0" HorizontalAlignment="Left">
+                        <StackPanel Orientation="Horizontal">
+                            <Image Width="43" Height="43" Stretch="Uniform"
+                                   Source="pack://application:,,,/Assets/app-icon.png"
+                                   RenderOptions.BitmapScalingMode="HighQuality">
+                                <Image.Effect>
+                                    <DropShadowEffect BlurRadius="14" ShadowDepth="3" Direction="270"
+                                                      Opacity="0.24" Color="#4F6FA8"/>
+                                </Image.Effect>
+                            </Image>
+                            <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="火花助手" FontFamily="{StaticResource Font.Display}"
+                                           FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource Brush.Ink}"/>
+                                <TextBlock Text="SPARK DESK" Margin="0,2,0,0" FontSize="10"
+                                           FontWeight="SemiBold" Foreground="{DynamicResource Brush.MutedText}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- ACCOUNT SLOT · real app-owned WebView2 login state -->
+                    <Grid Grid.Row="1" x:Name="AccountSlot" Margin="2,30,2,0">
+                        <Button x:Name="GuestLoginButton" Style="{StaticResource AccountGuestButtonStyle}"
+                                Click="LoginPlaceholder_Click" ToolTip="使用抖音官方页面扫码登录">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Width="39" Height="39" CornerRadius="13"
+                                        Background="{StaticResource Brush.Brand}"
+                                        Effect="{StaticResource Shadow.SmallWarm}">
+                                    <Path Width="19" Height="19" Stretch="Uniform"
+                                          Data="{StaticResource Geo.User}"
+                                          Stroke="White" StrokeThickness="1.9"
+                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                </Border>
+                                <StackPanel Grid.Column="1" Margin="11,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="登录抖音账号" FontSize="14" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource Brush.Ink}"/>
+                                    <TextBlock Text="同步你的聊天火花" Margin="0,2,0,0" FontSize="11.5"
+                                               Foreground="{DynamicResource Brush.WarmText}"/>
+                                </StackPanel>
+                                <Border Grid.Column="2" Width="27" Height="27" CornerRadius="14"
+                                        Background="{DynamicResource Brush.Overlay}" VerticalAlignment="Center">
+                                    <Path Width="13" Height="13" Stretch="Uniform"
+                                          Data="{StaticResource Geo.ChevronRight}"
+                                          Stroke="{DynamicResource Brush.AccentStrong}" StrokeThickness="2"
+                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                </Border>
+                            </Grid>
+                        </Button>
+
+                        <Button x:Name="MemberAccountButton" Style="{StaticResource AccountMemberButtonStyle}"
+                                Visibility="Collapsed" Click="AccountPlaceholder_Click"
+                                ToolTip="已登录 · 右键可退出账号">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid Width="39" Height="39">
+                                    <Border x:Name="MemberAvatarSurface" Width="39" Height="39" CornerRadius="19.5"
+                                            Background="{StaticResource Brush.Brand}"
+                                            Effect="{StaticResource Shadow.SmallWarm}">
+                                        <Grid>
+                                            <Ellipse x:Name="MemberAvatarHighlight" Width="11" Height="11" Fill="#66FFFFFF"
+                                                     HorizontalAlignment="Left" VerticalAlignment="Top" Margin="8,6,0,0"/>
+                                            <TextBlock x:Name="MemberAvatarText" Text="火" Foreground="White" FontSize="16" FontWeight="SemiBold"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Border>
+                                    <Border Width="12" Height="12" CornerRadius="6" Background="#43C47A"
+                                            BorderBrush="White" BorderThickness="2.4"
+                                            HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-2,-1"/>
+                                </Grid>
+                                <StackPanel Grid.Column="1" Margin="11,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock x:Name="MemberNameText" Text="抖音用户" FontSize="14" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource Brush.Ink}"/>
+                                    <TextBlock x:Name="MemberStatusText" Text="已登录 · 抖音账号" Margin="0,2,0,0" FontSize="11.5"
+                                               Foreground="{DynamicResource Brush.Ink3}"/>
+                                </StackPanel>
+                                <Border Grid.Column="2" Width="27" Height="27" CornerRadius="14"
+                                        Background="{DynamicResource Brush.Hover}" VerticalAlignment="Center">
+                                    <Path Width="13" Height="13" Stretch="Uniform"
+                                          Data="{StaticResource Geo.ChevronRight}"
+                                          Stroke="{DynamicResource Brush.MutedText}" StrokeThickness="2"
+                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                </Border>
+                            </Grid>
+                        </Button>
+                    </Grid>
+
+                    <!-- Navigation -->
+                    <StackPanel Grid.Row="2" Margin="2,26,2,0">
+                        <TextBlock Text="功能" Margin="12,0,0,9" FontSize="10.5" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource Brush.Ink4}"/>
+                        <views:GlassTrack>
+                            <StackPanel>
+                                <RadioButton x:Name="NavSparks" GroupName="MainNavigation"
+                                             Style="{StaticResource NavRadioStyle}"
+                                             Content="火花状态" Tag="{StaticResource Geo.Flame}"
+                                             IsChecked="True" Checked="Nav_Checked"/>
+                                <RadioButton x:Name="NavRenew" GroupName="MainNavigation" Margin="0,7,0,0"
+                                             Style="{StaticResource NavRadioStyle}"
+                                             Content="自动续火花设置" Tag="{StaticResource Geo.Repeat}"
+                                             Checked="Nav_Checked"/>
+                            </StackPanel>
+                        </views:GlassTrack>
+                    </StackPanel>
+
+                    <!-- Bottom settings entry -->
+                    <Border Grid.Row="4" BorderBrush="{DynamicResource Brush.LineSoft}" BorderThickness="0,1,0,0" Padding="5,15,5,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <RadioButton x:Name="NavSettings" GroupName="MainNavigation"
+                                         Style="{StaticResource GearRadioStyle}"
+                                         Tag="{StaticResource Geo.Settings}"
+                                         ToolTip="设置" Checked="Nav_Checked"/>
+            <TextBlock Grid.Column="1" Text="v0.3.0" FontSize="10.5"
+                                       Foreground="{DynamicResource Brush.Ink4}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- ═══════════════ Main content ═══════════════ -->
+            <Border x:Name="MainSurface" Grid.Column="1" CornerRadius="0,26,26,0"
+                    Background="{DynamicResource Brush.WindowBg}" ClipToBounds="True">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="38"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Window caption area (drag strip + native-style controls) -->
+                    <Grid x:Name="TitleDragArea" Grid.Row="0" Background="Transparent"
+                          MouseLeftButtonDown="TitleDragArea_MouseLeftButtonDown"
+                          ToolTip="按住拖动窗口，双击最大化或还原">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                                    VerticalAlignment="Center" Margin="0,0,14,0">
+                            <Button Style="{StaticResource WindowControlButtonStyle}"
+                                    Tag="{StaticResource Geo.Minus}" ToolTip="最小化"
+                                    Click="Minimize_Click"/>
+                            <Button x:Name="MaximizeButton" Style="{StaticResource WindowControlButtonStyle}"
+                                    Tag="{StaticResource Geo.Maximize}" ToolTip="最大化"
+                                    Click="Maximize_Click" Margin="2,0"/>
+                            <Button Style="{StaticResource WindowControlButtonStyle}"
+                                    Foreground="{DynamicResource Brush.Danger}" Tag="{StaticResource Geo.Close}" ToolTip="关闭"
+                                    Click="Close_Click"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Grid.Row="1" x:Name="PageHost" Margin="46,2,46,32"
+                          HorizontalAlignment="Stretch" VerticalAlignment="Stretch" MaxWidth="1240">
+                        <views:SparksView x:Name="SparksPage"/>
+                        <views:RenewView x:Name="RenewPage" Visibility="Collapsed"/>
+                        <views:SettingsView x:Name="SettingsPage" Visibility="Collapsed"/>
+                    </Grid>
+
+                    <!-- UI-only feedback toast -->
+                    <Border x:Name="Toast" Grid.RowSpan="2" HorizontalAlignment="Center"
+                            VerticalAlignment="Bottom" Margin="0,0,0,30" Padding="15,10,18,10"
+                            CornerRadius="22" Background="{DynamicResource Brush.Toast}" Opacity="0"
+                            Visibility="Collapsed" IsHitTestVisible="False">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Width="16" Height="16" Stretch="Uniform" VerticalAlignment="Center"
+                                  Data="{StaticResource Geo.Info}" Stroke="{DynamicResource Brush.ToastIcon}" StrokeThickness="1.8"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                            <TextBlock x:Name="ToastText" Margin="8,0,0,0" Foreground="{DynamicResource Brush.ToastText}"
+                                       FontSize="12.5" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

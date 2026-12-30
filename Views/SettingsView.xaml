@@ -1,0 +1,394 @@
+<UserControl x:Class="SparkDesk.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:services="clr-namespace:SparkDesk.Services"
+             xmlns:views="clr-namespace:SparkDesk.Views"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FontFamily="{StaticResource Font.UI}">
+    <UserControl.Resources>
+        <Style x:Key="SettingIconBorder" TargetType="Border">
+            <Setter Property="Width" Value="39"/>
+            <Setter Property="Height" Value="39"/>
+            <Setter Property="CornerRadius" Value="13"/>
+            <Setter Property="Background" Value="{DynamicResource Brush.Hover}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="SettingGlyph" TargetType="Path">
+            <Setter Property="Width" Value="18"/>
+            <Setter Property="Height" Value="18"/>
+            <Setter Property="Stretch" Value="Uniform"/>
+            <Setter Property="Stroke" Value="{DynamicResource Brush.WarmText}"/>
+            <Setter Property="StrokeThickness" Value="1.8"/>
+            <Setter Property="StrokeStartLineCap" Value="Round"/>
+            <Setter Property="StrokeEndLineCap" Value="Round"/>
+            <Setter Property="StrokeLineJoin" Value="Round"/>
+        </Style>
+        <Style x:Key="SettingTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource Brush.InkStrong}"/>
+        </Style>
+        <Style x:Key="SettingDescription" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="{DynamicResource Brush.MutedText}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="0,3,0,0"/>
+        </Style>
+        <Style x:Key="SettingValueBorder" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource Brush.SurfaceSoft}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Brush.Line}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="11,6"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="12,0,0,0"/>
+        </Style>
+        <Style x:Key="StaticToggle" TargetType="Border">
+            <Setter Property="Width" Value="45"/>
+            <Setter Property="Height" Value="27"/>
+            <Setter Property="CornerRadius" Value="13.5"/>
+            <Setter Property="Background" Value="{DynamicResource Brush.Track}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="12,0,0,0"/>
+            <Setter Property="Opacity" Value="0.86"/>
+        </Style>
+        <Style x:Key="FactLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="{DynamicResource Brush.MutedText}"/>
+        </Style>
+        <Style x:Key="FactValue" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource Brush.Ink2}"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+        </Style>
+        <Style x:Key="GlassToggleStyle" TargetType="ToggleButton">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="ToggleBody" CornerRadius="16" Padding="10,6" Background="Transparent">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Path x:Name="Drop" Width="15" Height="18" Stretch="Uniform"
+                                      Data="M10,1 C8,4 2,10 2,14 A8,8 0 1 0 18,14 C18,10 12,4 10,1 Z M6,14 Q6,17 9,18"
+                                      Stroke="{DynamicResource Brush.Ink3}" StrokeThickness="1.5"
+                                      StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                                <TextBlock Text="液态玻璃" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"
+                                           Margin="7,0,12,0" Foreground="{DynamicResource Brush.InkStrong}"/>
+                                <Border x:Name="Track" Width="42" Height="24" CornerRadius="12"
+                                        Background="{DynamicResource Brush.Track}">
+                                    <Ellipse x:Name="Knob" Width="18" Height="18" Margin="3,0" Fill="White"
+                                             HorizontalAlignment="Left">
+                                        <Ellipse.Effect>
+                                            <DropShadowEffect BlurRadius="4" ShadowDepth="1" Opacity="0.22"/>
+                                        </Ellipse.Effect>
+                                    </Ellipse>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Drop" Property="Stroke" Value="{DynamicResource Brush.AccentStrong}"/>
+                                <Setter TargetName="Drop" Property="Fill" Value="{DynamicResource Brush.AccentSoft}"/>
+                                <Setter TargetName="Track" Property="Background" Value="{DynamicResource Brush.Accent}"/>
+                                <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/>
+                                <Setter TargetName="Knob" Property="Fill" Value="{DynamicResource Brush.OnAccent}"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ToggleBody" Property="Background" Value="{DynamicResource Brush.Hover}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="ToggleBody" Property="Background" Value="{DynamicResource Brush.AccentSoft}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Track" Property="Opacity" Value="0.8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Fixed swatches preview the target theme even when a different one is active. -->
+        <LinearGradientBrush x:Key="SplitCanvas" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#F3F3F3" Offset="0.5"/>
+            <GradientStop Color="#1C1C1C" Offset="0.5"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="SplitSurface" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="White" Offset="0.22"/>
+            <GradientStop Color="#333333" Offset="0.22"/>
+        </LinearGradientBrush>
+        <Style x:Key="ThemeTile" TargetType="RadioButton">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="GroupName" Value="Appearance"/>
+            <Setter Property="Margin" Value="6,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <views:GlassBorder Pressed="{TemplateBinding IsPressed}" Kind="Tile" x:Name="Frame" CornerRadius="15" BorderThickness="2" Padding="4"
+                                Background="{DynamicResource Brush.Surface}" BorderBrush="{DynamicResource Brush.LineSoft}">
+                            <StackPanel>
+                                <Grid>
+                                    <Border x:Name="Swatch" Height="79" CornerRadius="10" Background="{TemplateBinding Background}">
+                                        <Grid Margin="10,10,10,0" MaxWidth="155">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="0.31*"/>
+                                                <ColumnDefinition Width="0.69*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Border x:Name="Rail" CornerRadius="7,0,0,0" Background="{TemplateBinding BorderBrush}"/>
+                                            <StackPanel Margin="6,9,6,0">
+                                                <Ellipse Height="10" Width="10" Fill="{TemplateBinding Foreground}" HorizontalAlignment="Left"/>
+                                                <Border Height="5" CornerRadius="2.5" Background="{TemplateBinding Foreground}" Margin="0,9,0,6"/>
+                                                <Border Height="4" CornerRadius="2" Background="#889497A1" Margin="0,0,4,6"/>
+                                                <Border Height="4" CornerRadius="2" Background="#559497A1" Margin="0,0,7,0"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Margin="8,6,0,0">
+                                                <Border Height="5" CornerRadius="2.5" Width="36" HorizontalAlignment="Left" Background="#BB858892"/>
+                                                <Border Height="40" CornerRadius="6" Margin="0,7,0,0" Background="{TemplateBinding BorderBrush}">
+                                                    <StackPanel Margin="7,8,7,0">
+                                                        <Border Background="#778C92A0" Height="4" CornerRadius="2"/>
+                                                        <Border Background="#558C92A0" Height="4" CornerRadius="2" Margin="0,5,14,0"/>
+                                                        <Border Height="7" CornerRadius="3.5" Width="25" Margin="0,5,0,0"
+                                                                HorizontalAlignment="Right" Background="{TemplateBinding Foreground}"/>
+                                                    </StackPanel>
+                                                </Border>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </Grid>
+                                <DockPanel Margin="9,10,9,6">
+                                    <Grid DockPanel.Dock="Right" Width="17" Height="17">
+                                        <Ellipse x:Name="Ring" Stroke="{DynamicResource Brush.Ink4}" StrokeThickness="1.3"/>
+                                        <Path x:Name="Tick" Visibility="Hidden" Data="M4.5,8.5 L7.2,11.3 L12.6,5.8"
+                                              Stroke="{DynamicResource Brush.OnAccent}" StrokeThickness="1.8"
+                                              StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                    </Grid>
+                                    <TextBlock x:Name="Label" Text="{TemplateBinding Content}" FontSize="13" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource Brush.InkStrong}"/>
+                                </DockPanel>
+                            </StackPanel>
+                        </views:GlassBorder>
+                        <ControlTemplate.Triggers>
+                            <Trigger SourceName="Frame" Property="GlassEnabled" Value="True">
+                                <Setter TargetName="Swatch" Property="Visibility" Value="Hidden"/>
+                                <Setter TargetName="Ring" Property="Width" Value="14"/>
+                                <Setter TargetName="Ring" Property="Height" Value="14"/>
+                            </Trigger>
+                            <Trigger Property="Tag" Value="{x:Static services:ThemeChoice.System}">
+                                <Setter TargetName="Rail" Property="Background" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Frame" Property="Background" Value="{DynamicResource Brush.Hover}"/>
+                                <Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource Brush.Focus}"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Frame" Property="Background" Value="{DynamicResource Brush.AccentSoft}"/>
+                                <Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource Brush.Accent}"/>
+                                <Setter TargetName="Label" Property="Foreground" Value="{DynamicResource Brush.AccentStrong}"/>
+                                <Setter TargetName="Ring" Property="Fill" Value="{DynamicResource Brush.Accent}"/>
+                                <Setter TargetName="Ring" Property="Stroke" Value="{DynamicResource Brush.Accent}"/>
+                                <Setter TargetName="Tick" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                  Margin="-36,0,-36,-28" Focusable="False">
+        <StackPanel Margin="36,0,36,45">
+            <!-- Page header -->
+            <Grid Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,9">
+                        <Border Width="17" Height="2" CornerRadius="1" Background="{DynamicResource Brush.Header}" VerticalAlignment="Center"/>
+                        <TextBlock Text="PREFERENCES" Margin="8,0,0,0" FontSize="10.5" FontWeight="Bold"
+                                   Foreground="{DynamicResource Brush.AccentStrong}"/>
+                    </StackPanel>
+                    <TextBlock Text="设置" FontFamily="{StaticResource Font.Display}" FontSize="34"
+                               FontWeight="Bold" Foreground="{DynamicResource Brush.Ink}"/>
+                    <TextBlock Text="调整应用的显示与运行偏好，让日常使用更顺手。" Margin="0,8,0,0"
+                               FontSize="13.5" Foreground="{DynamicResource Brush.Ink3}"/>
+                </StackPanel>
+                <Border Grid.Column="1" Height="36" CornerRadius="18" VerticalAlignment="Top" Margin="0,25,0,0"
+                        Padding="14,0" Background="{DynamicResource Brush.Overlay}" BorderBrush="{DynamicResource Brush.Line}" BorderThickness="1">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Path Width="15" Height="15" Stretch="Uniform" VerticalAlignment="Center"
+                              Data="{StaticResource Geo.Sliders}" Stroke="{DynamicResource Brush.MutedText}" StrokeThickness="1.8"
+                              StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                        <TextBlock Text="本地运行" Margin="8,0,0,0" FontSize="12" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource Brush.Ink3}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Keep the card shadow on a static layer while the glass moves. -->
+            <Grid Margin="0,0,0,19">
+                <Border Style="{StaticResource SurfaceCardStyle}" IsHitTestVisible="False"/>
+                <StackPanel Margin="27,22,27,24">
+                    <DockPanel Margin="0,0,0,16">
+                        <ToggleButton DockPanel.Dock="Right" x:Name="GlassToggle" Style="{StaticResource GlassToggleStyle}"
+                                      VerticalAlignment="Center" Margin="0,0,-10,0" AutomationProperties.Name="液态玻璃"
+                                      ToolTip="为主题、侧栏、登录和文案操作按钮启用液态玻璃效果"/>
+                        <Border DockPanel.Dock="Right" Width="1" Height="17" Margin="18,0,8,0"
+                                Background="{DynamicResource Brush.Line}" VerticalAlignment="Center"/>
+                        <TextBlock DockPanel.Dock="Right" x:Name="ThemeHint" VerticalAlignment="Center"
+                                   FontSize="12" Foreground="{DynamicResource Brush.Ink3}"/>
+                        <StackPanel>
+                            <TextBlock Text="APPEARANCE" FontSize="9.5" FontWeight="Bold" Foreground="{DynamicResource Brush.AccentStrong}"/>
+                            <TextBlock Text="外观主题" Margin="0,4,0,0" FontSize="17.5" FontWeight="Bold"
+                                       Foreground="{DynamicResource Brush.InkStrong}"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <views:GlassTrack Margin="-6,0">
+                        <UniformGrid x:Name="ThemeOptions" Rows="1" Columns="4" KeyboardNavigation.DirectionalNavigation="Cycle">
+                            <RadioButton Style="{StaticResource ThemeTile}" Content="橙色" Tag="{x:Static services:ThemeChoice.Orange}"
+                                         Background="#FFE7D5" BorderBrush="#FFFBF8" Foreground="#FF7148"/>
+                            <RadioButton Style="{StaticResource ThemeTile}" Content="浅色" Tag="{x:Static services:ThemeChoice.Light}"
+                                         Background="#EAEBEF" BorderBrush="White" Foreground="#0067C0"/>
+                            <RadioButton Style="{StaticResource ThemeTile}" Content="深色" Tag="{x:Static services:ThemeChoice.Dark}"
+                                         Background="#1C1C1C" BorderBrush="#353535" Foreground="#60CDFF"/>
+                            <RadioButton Style="{StaticResource ThemeTile}" Content="跟随系统" Tag="{x:Static services:ThemeChoice.System}"
+                                         Background="{StaticResource SplitCanvas}" BorderBrush="{StaticResource SplitSurface}" Foreground="#349CE0"
+                                         ToolTip="随 Windows 的应用模式自动切换浅色和深色"/>
+                        </UniformGrid>
+                    </views:GlassTrack>
+                </StackPanel>
+            </Grid>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.34*"/>
+                    <ColumnDefinition Width="0.66*" MinWidth="292"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- General preferences -->
+                <Border Grid.Column="0" Style="{StaticResource SurfaceCardStyle}" Padding="27,24,27,12">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="GENERAL" FontSize="9.5" FontWeight="Bold" Foreground="{DynamicResource Brush.AccentStrong}"/>
+                                <TextBlock Text="通用偏好" Margin="0,4,0,0" FontSize="17.5" FontWeight="Bold"
+                                           Foreground="{DynamicResource Brush.InkStrong}"/>
+                            </StackPanel>
+                            <Border Grid.Column="1" Background="{DynamicResource Brush.SurfaceSoft}" BorderBrush="{DynamicResource Brush.Line}" BorderThickness="1"
+                                    CornerRadius="11" Padding="10,4" VerticalAlignment="Top">
+                                <TextBlock Text="本地设置" FontSize="10.5" FontWeight="Medium" Foreground="{DynamicResource Brush.MutedText}"/>
+                            </Border>
+                        </Grid>
+
+                        <UniformGrid Rows="2" Margin="0,20,0,0">
+                            <Border Padding="0,13" BorderBrush="{DynamicResource Brush.LineSoft}" BorderThickness="0,1,0,0">
+                                <Grid MinHeight="98">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Style="{StaticResource SettingIconBorder}">
+                                        <Path Style="{StaticResource SettingGlyph}" Data="{StaticResource Geo.Clock}"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Margin="13,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock Style="{StaticResource SettingTitle}" Text="同步节奏"/>
+                                        <TextBlock Style="{StaticResource SettingDescription}" Text="启动时同步，自动发送后复核一次。"/>
+                                    </StackPanel>
+                                    <Border Grid.Column="2" Style="{StaticResource SettingValueBorder}">
+                                        <TextBlock Text="启动时" FontSize="11.5" FontWeight="Medium" Foreground="{DynamicResource Brush.Ink3}"/>
+                                    </Border>
+                                </Grid>
+                            </Border>
+
+                            <Border Padding="0,13" BorderBrush="{DynamicResource Brush.LineSoft}" BorderThickness="0,1,0,0">
+                                <Grid MinHeight="98">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Style="{StaticResource SettingIconBorder}">
+                                        <Path Style="{StaticResource SettingGlyph}" Data="{StaticResource Geo.Monitor}"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Margin="13,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock Style="{StaticResource SettingTitle}" Text="开机自启动"/>
+                                        <TextBlock Style="{StaticResource SettingDescription}" Text="当前版本暂不支持开机自启动。"/>
+                                    </StackPanel>
+                                    <Border Grid.Column="2" Style="{StaticResource StaticToggle}">
+                                        <Ellipse Width="21" Height="21" Fill="White" HorizontalAlignment="Left"
+                                                 Margin="3,0,0,0" VerticalAlignment="Center">
+                                            <Ellipse.Effect>
+                                                <DropShadowEffect BlurRadius="5" ShadowDepth="2" Direction="270"
+                                                                  Opacity="0.18" Color="#352319"/>
+                                            </Ellipse.Effect>
+                                        </Ellipse>
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </UniformGrid>
+                    </StackPanel>
+                </Border>
+
+                <!-- About card -->
+                <Border Grid.Column="1" Margin="20,0,0,0" CornerRadius="28" BorderBrush="{DynamicResource Brush.Line}"
+                        BorderThickness="1" Effect="{DynamicResource Shadow.Card}" Padding="26,28,26,25" Background="{DynamicResource Brush.Surface}">
+
+                    <StackPanel>
+                        <Image Width="57" Height="57" Stretch="Uniform" HorizontalAlignment="Center"
+                               Source="pack://application:,,,/Assets/app-icon.png"
+                               RenderOptions.BitmapScalingMode="HighQuality">
+                            <Image.Effect>
+                                <DropShadowEffect BlurRadius="18" ShadowDepth="3" Direction="270"
+                                                  Opacity="0.24" Color="#4F6FA8"/>
+                            </Image.Effect>
+                        </Image>
+                        <TextBlock Text="火花助手" Margin="0,14,0,0" HorizontalAlignment="Center" FontSize="20"
+                                   FontWeight="Bold" Foreground="{DynamicResource Brush.Ink}"/>
+                        <TextBlock Text="抖音聊天火花管理工具" Margin="0,4,0,0" HorizontalAlignment="Center"
+                                   FontSize="12" Foreground="{DynamicResource Brush.Ink3}"/>
+                        <Border Margin="0,12,0,0" HorizontalAlignment="Center" Padding="11,5" CornerRadius="12"
+                                Background="{DynamicResource Brush.AccentSoft}" BorderBrush="{DynamicResource Brush.AccentLine}" BorderThickness="1">
+                            <TextBlock Text="v0.3.0 · 本地版" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource Brush.AccentStrong}"/>
+                        </Border>
+
+                        <Border Height="1" Background="{DynamicResource Brush.LineSoft}" Margin="0,20,0,14"/>
+
+                        <StackPanel MaxWidth="226">
+                            <Grid Margin="0,0,0,7">
+                                <TextBlock Style="{StaticResource FactLabel}" Text="运行方式"/>
+                                <TextBlock Style="{StaticResource FactValue}" Text="本地运行"/>
+                            </Grid>
+                            <Grid Margin="0,0,0,7">
+                                <TextBlock Style="{StaticResource FactLabel}" Text="主要功能"/>
+                                <TextBlock Style="{StaticResource FactValue}" Text="火花同步 · 自动续火花" Foreground="{DynamicResource Brush.WarmText}"/>
+                            </Grid>
+                            <Grid Margin="0,0,0,7">
+                                <TextBlock Style="{StaticResource FactLabel}" Text="运行平台"/>
+                                <TextBlock Style="{StaticResource FactValue}" Text="Windows"/>
+                            </Grid>
+                        </StackPanel>
+
+                        <Border MaxWidth="226" Margin="0,15,0,0" Padding="0,13,0,0" BorderBrush="{DynamicResource Brush.Line}"
+                                BorderThickness="0,1,0,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Path Width="12" Height="13" Stretch="Uniform" Data="{StaticResource Geo.Lock}"
+                                      Stroke="{DynamicResource Brush.AccentStrong}" StrokeThickness="1.8" StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round" StrokeLineJoin="Round" VerticalAlignment="Top"
+                                      Margin="0,2,6,0"/>
+                                <TextBlock Grid.Column="1" Text="账号会话仅保存在本机专属 WebView2 配置中，原始聊天内容不写入状态快照。" FontSize="11"
+                                           Foreground="{DynamicResource Brush.MutedText}" TextWrapping="Wrap" LineHeight="18.5"
+                                           LineStackingStrategy="BlockLineHeight"/>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

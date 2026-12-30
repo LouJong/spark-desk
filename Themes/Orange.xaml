@@ -1,0 +1,128 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <SolidColorBrush x:Key="Brush.WindowBg" Color="#FAF9F7"/>
+    <SolidColorBrush x:Key="Brush.Surface" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Brush.SurfaceSoft" Color="#FCFAF8"/>
+    <SolidColorBrush x:Key="Brush.Hover" Color="#FAF7F4"/>
+    <SolidColorBrush x:Key="Brush.Ink" Color="#251D19"/>
+    <SolidColorBrush x:Key="Brush.InkStrong" Color="#2E231D"/>
+    <SolidColorBrush x:Key="Brush.Ink2" Color="#514740"/>
+    <SolidColorBrush x:Key="Brush.Ink3" Color="#847972"/>
+    <SolidColorBrush x:Key="Brush.MutedText" Color="#978C84"/>
+    <SolidColorBrush x:Key="Brush.Ink4" Color="#A59A91"/>
+    <SolidColorBrush x:Key="Brush.Line" Color="#EEE7E0"/>
+    <SolidColorBrush x:Key="Brush.LineSoft" Color="#F3EDE7"/>
+    <SolidColorBrush x:Key="Brush.Track" Color="#E8E2DC"/>
+    <SolidColorBrush x:Key="Brush.Accent" Color="#FF6B45"/>
+    <SolidColorBrush x:Key="Brush.AccentStrong" Color="#D95E36"/>
+    <SolidColorBrush x:Key="Brush.AccentSoft" Color="#FFF5EE"/>
+    <SolidColorBrush x:Key="Brush.AccentLine" Color="#FFE2D1"/>
+    <SolidColorBrush x:Key="Brush.AccentHover" Color="#FFEADF"/>
+    <SolidColorBrush x:Key="Brush.Focus" Color="#FFBB9E"/>
+    <SolidColorBrush x:Key="Brush.WarmText" Color="#A07865"/>
+    <SolidColorBrush x:Key="Brush.Overlay" Color="#E6FFFFFF"/>
+    <SolidColorBrush x:Key="Brush.SuccessSoft" Color="#EEF8F2"/>
+    <SolidColorBrush x:Key="Brush.SuccessLine" Color="#D7EDE0"/>
+    <SolidColorBrush x:Key="Brush.SuccessText" Color="#408263"/>
+    <SolidColorBrush x:Key="Brush.Danger" Color="#B55A4B"/>
+    <SolidColorBrush x:Key="Brush.FlameText" Color="#E55D2B"/>
+    <SolidColorBrush x:Key="Brush.FlameLine" Color="#FFE1CC"/>
+    <SolidColorBrush x:Key="Brush.HeartText" Color="#F0527D"/>
+    <SolidColorBrush x:Key="Brush.HeartLine" Color="#FFD9E2"/>
+    <SolidColorBrush x:Key="Brush.WarningSoft" Color="#FFF7E6"/>
+    <SolidColorBrush x:Key="Brush.WarningLine" Color="#F6E5BD"/>
+    <SolidColorBrush x:Key="Brush.WarningText" Color="#A57A28"/>
+    <SolidColorBrush x:Key="Brush.OnAccent" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Brush.Toast" Color="#F2291D18"/>
+    <SolidColorBrush x:Key="Brush.ToastText" Color="#FFFAF6"/>
+    <SolidColorBrush x:Key="Brush.ToastIcon" Color="#FFC29E"/>
+    <LinearGradientBrush x:Key="Brush.Sidebar" StartPoint="0.5,0" EndPoint="0.5,1">
+        <GradientStop Color="#FFFFFF" Offset="0"/>
+        <GradientStop Color="#FFFEFC" Offset="0.58"/>
+        <GradientStop Color="#FDFBF9" Offset="1"/>
+    </LinearGradientBrush>
+
+
+
+    <LinearGradientBrush x:Key="Brush.PrimaryButton" StartPoint="0.06,0.1" EndPoint="0.98,0.92">
+        <GradientStop Color="#FF8E57" Offset="0"/>
+        <GradientStop Color="#FF6A4C" Offset="0.53"/>
+        <GradientStop Color="#FF5675" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="Brush.AccountGuest" StartPoint="0,0.1" EndPoint="1,0.9">
+        <GradientStop Color="#FFF2E7" Offset="0"/>
+        <GradientStop Color="#FFF8F3" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="Brush.AccountMember" StartPoint="0.5,0" EndPoint="0.5,1">
+        <GradientStop Color="#FFFFFF" Offset="0"/>
+        <GradientStop Color="#FDFBF9" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="Brush.NavActive" StartPoint="0.05,0.1" EndPoint="0.96,0.94">
+        <GradientStop Color="#FFF3EA" Offset="0"/>
+        <GradientStop Color="#FFF7F1" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="Brush.NavIconActive" StartPoint="0.1,0.08" EndPoint="0.92,0.96">
+        <GradientStop Color="#FFE4D2" Offset="0"/>
+        <GradientStop Color="#FFD9C4" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="Brush.RenewBanner" StartPoint="0.02,0.3" EndPoint="0.98,0.7">
+        <GradientStop Color="#FFF5ED" Offset="0"/>
+        <GradientStop Color="#FFF9F5" Offset="0.48"/>
+        <GradientStop Color="#FFF3F3" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="Brush.PolicyStep" StartPoint="0.5,0" EndPoint="0.5,1">
+        <GradientStop Color="#FDFBF9" Offset="0"/>
+        <GradientStop Color="#FCFAF8" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="Brush.FlamePill" StartPoint="0.5,0" EndPoint="0.5,1">
+        <GradientStop Color="#FFF8F1" Offset="0"/>
+        <GradientStop Color="#FFF3E8" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="Brush.HeartPill" StartPoint="0.5,0" EndPoint="0.5,1">
+        <GradientStop Color="#FFF6F8" Offset="0"/>
+        <GradientStop Color="#FFF0F4" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="Brush.MutedPill" StartPoint="0.5,0" EndPoint="0.5,1">
+        <GradientStop Color="#FAF8F6" Offset="0"/>
+        <GradientStop Color="#F5F1ED" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="Brush.Header">
+        <GradientStop Color="#FF8B5B" Offset="0"/>
+        <GradientStop Color="#FF6375" Offset="1"/>
+    </LinearGradientBrush>
+    <RadialGradientBrush x:Key="Brush.GlowLeft">
+        <GradientStop Color="#D9FFF3EA" Offset="0"/>
+        <GradientStop Color="#00FFF3EA" Offset="1"/>
+    </RadialGradientBrush>
+    <RadialGradientBrush x:Key="Brush.GlowRight">
+        <GradientStop Color="#CCFFF0F1" Offset="0"/>
+        <GradientStop Color="#00FFF0F1" Offset="1"/>
+    </RadialGradientBrush>
+    <DropShadowEffect x:Key="Shadow.Window" BlurRadius="42" ShadowDepth="11" Direction="270"
+                      Opacity="0.22" Color="#3B261A" RenderingBias="Quality"/>
+    <DropShadowEffect x:Key="Shadow.Card" BlurRadius="34" ShadowDepth="14" Direction="270"
+                      Opacity="0.105" Color="#4A2C1C" RenderingBias="Quality"/>
+    <DropShadowEffect x:Key="Shadow.Soft" BlurRadius="22" ShadowDepth="8" Direction="270"
+                      Opacity="0.12" Color="#4A2C1C" RenderingBias="Quality"/>
+    <DropShadowEffect x:Key="Shadow.Account" BlurRadius="20" ShadowDepth="8" Direction="270"
+                      Opacity="0.14" Color="#F16935" RenderingBias="Quality"/>
+    <DropShadowEffect x:Key="Shadow.AccountHover" BlurRadius="24" ShadowDepth="10" Direction="270"
+                      Opacity="0.19" Color="#F16935" RenderingBias="Quality"/>
+    <DropShadowEffect x:Key="Shadow.Primary" BlurRadius="22" ShadowDepth="10" Direction="270"
+                      Opacity="0.38" Color="#F45C39" RenderingBias="Quality"/>
+    <DropShadowEffect x:Key="Shadow.PrimaryHover" BlurRadius="26" ShadowDepth="12" Direction="270"
+                      Opacity="0.46" Color="#F45C39" RenderingBias="Quality"/>
+    <DropShadowEffect x:Key="Shadow.NavActive" BlurRadius="18" ShadowDepth="7" Direction="270"
+                      Opacity="0.16" Color="#F2703A" RenderingBias="Quality"/>
+</ResourceDictionary>
