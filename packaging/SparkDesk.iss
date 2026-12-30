@@ -8,6 +8,7 @@ AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
 VersionInfoVersion={#GetFileVersion(PublishDir + "\" + Binary)}
+VersionInfoProductTextVersion={#AppVersion}
 VersionInfoDescription={#AppName}安装程序
 VersionInfoProductName={#AppName}
 ArchitecturesAllowed=x64compatible

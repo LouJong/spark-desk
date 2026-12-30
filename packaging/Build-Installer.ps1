@@ -10,7 +10,9 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $project = Join-Path $PSScriptRoot '..\SparkDesk.csproj'
 $runtime = '9.0.23'
-$webview = ([xml](Get-Content -LiteralPath $project -Raw -Encoding UTF8)).Project.ItemGroup.PackageReference.Version
+$config = ([xml](Get-Content -LiteralPath $project -Raw -Encoding UTF8)).Project
+$webview = ($config.ItemGroup.PackageReference | Where-Object Include -eq 'Microsoft.Web.WebView2').Version
+$version = $config.PropertyGroup.Version
 if (!$OutputDirectory) {
     $downloads = Get-ItemPropertyValue 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders' -Name '{374DE290-123F-4565-9164-39C4925E467B}'
     $OutputDirectory = Join-Path $downloads '火花助手'
@@ -53,6 +55,9 @@ dotnet restore @common --configfile (Join-Path $PSScriptRoot 'NuGet.Config') --p
 if ($LASTEXITCODE) { throw '还原运行库失败。' }
 dotnet publish @common --no-restore --output $publish
 if ($LASTEXITCODE) { throw '发布失败。' }
+if ((Get-Item -LiteralPath "$publish\SparkDesk.exe").VersionInfo.ProductVersion -ne $version) {
+    throw '应用版本与项目版本不一致，已停止打包。'
+}
 
 $notices = Join-Path $publish 'licenses'
 New-Item -ItemType Directory -Path $notices | Out-Null
@@ -64,5 +69,4 @@ Copy-Item "$packages\microsoft.web.webview2\$webview\NOTICE.txt" "$notices\WebVi
 
 & $IsccPath --quiet "--output-dir=$OutputDirectory" "--define=PublishDir=$publish" "--define=Bootstrapper=$bootstrapper" (Join-Path $PSScriptRoot 'SparkDesk.iss')
 if ($LASTEXITCODE) { throw '安装包编译失败。' }
-$version = (Get-Item -LiteralPath "$publish\SparkDesk.exe").VersionInfo.ProductVersion
 Get-Item -LiteralPath (Join-Path $OutputDirectory "火花助手-安装包-$version-x64.exe") | Select-Object -ExpandProperty FullName

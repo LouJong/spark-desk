@@ -1,9 +1,13 @@
+using System.Reflection;
 using System.Windows;
 
 namespace SparkDesk;
 
 public partial class App : Application
 {
+    public static string DisplayVersion { get; } =
+        "v" + typeof(App).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion;
+
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);

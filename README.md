@@ -31,6 +31,29 @@ $profileDir = Join-Path $env:TEMP ("SparkDesk-Test-" + [guid]::NewGuid())
 .\bin\Release\net9.0-windows\SparkDesk.exe --data-dir $profileDir
 ```
 
+## 版本管理
+
+查看[更新记录](CHANGELOG.md)和[历史版本](https://github.com/LouJong/spark-desk/tags)。每个正式版本对应一个带注释的 Git 标签，例如 `v0.3.0`。界面和安装包的版本号都来自[项目配置](SparkDesk.csproj)中的 `Version`。
+
+| 升级类型 | 用途 | 从 0.3.0 升级的示例 |
+| --- | --- | --- |
+| `patch` | 修复问题 | 0.3.1 |
+| `minor` | 增加兼容功能 | 0.4.0 |
+| `major` | 不兼容变更或进入首个稳定版 | 1.0.0 |
+
+维护者先在[更新记录](CHANGELOG.md)的「未发布」下填写变更，和代码一起提交到 `main`，同步远端分支和标签后运行[版本脚本](packaging/New-Version.ps1)。
+
+```powershell
+# 预览下一版本，不改文件
+.\packaging\New-Version.ps1 -Bump patch -WhatIf
+# 更新项目和变更记录，构建验证后在本地提交并打标签
+.\packaging\New-Version.ps1 -Bump patch
+```
+
+脚本不会自动推送。检查构建结果后，执行脚本输出的推送命令，将分支和本次标签一起提交到 GitHub。已发布标签保留原指向，修正问题时创建新版本。
+
+可用 `git worktree add --detach ..\spark-desk-v0.3.0 v0.3.0` 在独立目录查看旧版源码。需要分发 Windows 安装包时，使用对应标签的干净源码运行下方打包命令。
+
 ## 制作安装包
 
 在 PowerShell 中运行[打包脚本](packaging/Build-Installer.ps1)。
