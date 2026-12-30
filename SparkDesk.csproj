@@ -12,7 +12,7 @@
     <IconBase>Assets\spark</IconBase>
     <IconBase Condition="Exists('Assets\app-icon.ico') And Exists('Assets\app-icon.png')">Assets\app-icon</IconBase>
     <ApplicationIcon>$(IconBase).ico</ApplicationIcon>
-    <Version>0.3.0</Version>
+    <Version>0.3.1</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Product>火花助手</Product>
     <AssemblyTitle>火花助手</AssemblyTitle>
